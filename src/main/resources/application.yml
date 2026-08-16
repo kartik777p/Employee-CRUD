@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: employee-management
+
+  #Common configuration for all environments placed in application.yml file and environment specific configuration placed in application-{env}.yml file.
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoint:
+    health:
+      #it will show the components of the health endpoint in the response
+      #show-components: ALWAYS
+
+      #it will show the details of the each component of the health endpoint in the response
+      show-details: ALWAYS

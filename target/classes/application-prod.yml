@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/employee_management
+    username: postgres
+    password: Akola@123
+
+#Common configuration for all environments placed in application.yml file and environment specific configuration placed in application-{env}.yml file.
