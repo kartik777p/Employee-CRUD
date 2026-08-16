@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -93,7 +94,11 @@ public class EmployeeServiceImpl implements IEmployeeService {
      * Entity → use .id → result.id
      */
     @Override
-    @CachePut(value = "employees", key = "#result.id()")
+    //CREATE
+    @Caching(
+            put = @CachePut(value = "employees", key = "#result.id()"),
+            evict = @CacheEvict(value = "employees", key = "'allEmployees'")
+    )
     public EmployeeResponseDTO saveEmployee(EmployeeRequestDTO requestDTO) {
         log.info("Saving employee : {}", requestDTO.toString());
         //convert DTO to entity
@@ -110,7 +115,11 @@ public class EmployeeServiceImpl implements IEmployeeService {
     }
 
     @Override
-    @CachePut(value = "employees", key = "#id")
+// UPDATE
+    @Caching(
+            put = @CachePut(value = "employees", key = "#id"),
+            evict = @CacheEvict(value = "employees", key = "'allEmployees'")
+    )
     public EmployeeResponseDTO updateEmployeeBasedOnEmployeeId(EmployeeUpdateDTO updateDTO, Long id) {
         log.info("Updating employee with id: {}", id);
         //check id is null
@@ -156,7 +165,11 @@ public class EmployeeServiceImpl implements IEmployeeService {
     }
 
     @Override
-    @CacheEvict(value = "employees", key = "#id")
+    // DELETE
+    @Caching(evict = {
+            @CacheEvict(value = "employees", key = "#id"),
+            @CacheEvict(value = "employees", key = "'allEmployees'")
+    })
     public String deleteEmployeeBasedOnEmployeeId(Long id) {
         log.info("Deleting employee with id: {}", id);
         if(id == null) {
